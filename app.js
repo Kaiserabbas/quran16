@@ -222,8 +222,9 @@
       }
 
       renderIndex();
+      state.currentSurah = state.lastRead?.surah || 1;
+      state.highlightAyah = state.lastRead?.ayah || 0;
       setView(state.view);
-      await openSurah(state.lastRead?.surah || 1, state.lastRead?.ayah || 0);
     } catch (err) {
       $('readerContent').innerHTML = `<div class="loading-state">Could not load local Quran data. Serve this folder via HTTP (e.g. <code>npx serve .</code> or <code>python -m http.server</code>).</div>`;
     }
@@ -521,23 +522,27 @@
     if (!('IntersectionObserver' in window) || state.view === 'mushaf16') return;
     const targets = $('readerContent').querySelectorAll('[data-ayah]');
     if (!targets.length) return;
-    // Delay observer attachment briefly so initial scrollIntoView does not overwrite saved position
+    // Wait for a real user scroll after initial load/jump so saved position isn't overwritten
     setTimeout(() => {
       if (state.currentSurah !== surahNum) return;
-      ayahObserver = new IntersectionObserver((entries) => {
-        const visible = entries.find((e) => e.isIntersecting);
-        if (!visible) return;
-        const ayah = Number(visible.target.dataset.ayah);
-        if (!ayah) return;
-        clearTimeout(savePosTimer);
-        savePosTimer = setTimeout(() => {
-          state.lastRead = { surah: surahNum, ayah };
-          state.highlightAyah = ayah;
-          savePrefs();
-        }, 350);
-      }, { rootMargin: '-15% 0px -70% 0px', threshold: 0 });
-      targets.forEach((el) => ayahObserver.observe(el));
-    }, 500);
+      const attach = () => {
+        if (state.currentSurah !== surahNum) return;
+        ayahObserver = new IntersectionObserver((entries) => {
+          const visible = entries.find((e) => e.isIntersecting);
+          if (!visible) return;
+          const ayah = Number(visible.target.dataset.ayah);
+          if (!ayah) return;
+          clearTimeout(savePosTimer);
+          savePosTimer = setTimeout(() => {
+            state.lastRead = { surah: surahNum, ayah };
+            state.highlightAyah = ayah;
+            savePrefs();
+          }, 300);
+        }, { rootMargin: '-15% 0px -70% 0px', threshold: 0 });
+        targets.forEach((el) => ayahObserver.observe(el));
+      };
+      window.addEventListener('scroll', attach, { once: true, passive: true });
+    }, 600);
   }
 
   function setView(view) {
