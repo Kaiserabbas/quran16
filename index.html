@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#1D5B8C">
+  <title>Quran 16 — Digital Mushaf</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="styles.css?v=20">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <button id="menuBtn" class="icon-btn" aria-label="Toggle index sidebar" title="Toggle Surah & Juz Sidebar">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+        <span class="brand-name">Quran 16</span>
+        <span id="currentMeta" class="current-meta">Al-Fatihah</span>
+      </div>
+
+      <div class="topbar-actions">
+        <div class="mode-switch" role="group" aria-label="Reading view">
+          <button class="mode-btn active" data-view="mushaf">Mushaf</button>
+          <button class="mode-btn" data-view="mushaf16">16-Line</button>
+          <button class="mode-btn" data-view="ayah">Verses</button>
+        </div>
+        <select id="quickFontSelect" class="quick-font" aria-label="Quran Font" title="Switch Quran Font">
+          <option value="Noorehira">Taj 16-Line (Noorehira)</option>
+          <option value="Noorehidayat">Taj Classic (Noorehidayat)</option>
+          <option value="IndoPakNastaliq">IndoPak</option>
+          <option value="PDMSSaleem">PDMS Saleem</option>
+          <option value="AlQalamMajeed">Al Qalam</option>
+          <option value="Muhammadi">Muhammadi</option>
+          <option value="Noorehuda">Noorehuda</option>
+          <option value="AmiriQuran">Amiri Quran</option>
+          <option value="Scheherazade">Scheherazade</option>
+          <option value="UthmanicHafs">Uthmanic Hafs</option>
+          <option value="NotoNastaliq">Noto Nastaliq</option>
+        </select>
+        <button id="quickBookmarkBtn" class="icon-btn" aria-label="Add Bookmark" title="Bookmark current Surah">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/><path d="M12 7v6M9 10h6"/></svg>
+        </button>
+        <button id="fullscreenBtn" class="icon-btn" aria-label="Full Screen Reading" title="Full Screen (F)">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
+        </button>
+        <button id="searchOpenBtn" class="icon-btn" aria-label="Search Quran" title="Search 6,236 verses">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
+        </button>
+        <button id="bookmarksOpenBtn" class="icon-btn" aria-label="Bookmarks" title="Bookmarks">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+        </button>
+        <button id="settingsOpenBtn" class="icon-btn" aria-label="Font & Display Settings" title="Fonts & Settings">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div id="sidebarBackdrop" class="sidebar-backdrop hidden" aria-hidden="true"></div>
+  <div class="workspace">
+    <aside id="sidebar" class="sidebar" aria-label="Quran Navigation">
+      <div class="sidebar-tabs" role="tablist">
+        <button class="tab-btn active" data-tab="surahs">Surahs</button>
+        <button class="tab-btn" data-tab="juzs">Juz</button>
+        <button class="tab-btn" data-tab="rukus">Ruku</button>
+        <button class="tab-btn" data-tab="sajdah">Sajdah</button>
+      </div>
+      <div class="sidebar-search">
+        <input id="indexFilter" type="search" placeholder="Filter by name, Arabic, or #" autocomplete="off">
+      </div>
+      <div id="indexList" class="index-list"></div>
+      <div id="sidebarResizer" class="sidebar-resizer" aria-hidden="true" title="Drag to resize sidebar"></div>
+    </aside>
+
+    <main class="reader-stage">
+      <div id="resumeBanner" class="resume-banner hidden">
+        <span id="resumeText">Continue reading</span>
+        <button id="resumeBtn" class="btn-primary btn-sm">Resume</button>
+      </div>
+
+      <div class="mobile-mode-bar">
+        <div class="mode-switch mode-switch-mobile" role="group" aria-label="Mobile reading view">
+          <button class="mode-btn active" data-view="mushaf">Mushaf</button>
+          <button class="mode-btn" data-view="mushaf16">16-Line</button>
+          <button class="mode-btn" data-view="ayah">Verses</button>
+        </div>
+      </div>
+
+      <div id="tajweedLegend" class="tajweed-legend hidden" aria-label="Tajweed color legend">
+        <span class="tj-chip"><i class="tj-dot tj-ghunnah"></i>Ghunnah</span>
+        <span class="tj-chip"><i class="tj-dot tj-ikhafa"></i>Ikhafa</span>
+        <span class="tj-chip"><i class="tj-dot tj-idgham_ghunnah"></i>Idgham / Iqlab</span>
+        <span class="tj-chip"><i class="tj-dot tj-qalqalah"></i>Qalqalah</span>
+        <span class="tj-chip"><i class="tj-dot tj-madd_2"></i>Madd</span>
+        <span class="tj-chip"><i class="tj-dot tj-hamzat_wasl"></i>Silent / Wasl</span>
+      </div>
+
+      <section id="readerContent" class="reader-content">
+        <div class="loading-state">Loading Quran data from local storage...</div>
+      </section>
+
+      <section id="mushaf16Content" class="mushaf16-content hidden">
+        <div class="mushaf16-bar">
+          <div class="mushaf16-nav">
+            <button id="m16NextBtn" class="btn-ghost btn-sm" title="Next Page (RTL)">Next</button>
+            <span id="m16PageLabel" class="m16-label">Page 1 / 558</span>
+            <button id="m16PrevBtn" class="btn-ghost btn-sm" title="Previous Page (RTL)">Prev</button>
+          </div>
+          <div class="mushaf16-tools">
+            <input id="m16JumpInput" class="m16-jump" type="number" min="0" max="558" value="1" aria-label="Go to 16-line page">
+            <button id="m16JumpBtn" class="btn-primary btn-sm">Go</button>
+            <button id="m16ZoomOutBtn" class="btn-ghost btn-sm" aria-label="Zoom out">-</button>
+            <button id="m16ZoomInBtn" class="btn-ghost btn-sm" aria-label="Zoom in">+</button>
+            <button id="m16FsBtn" class="btn-ghost btn-sm">Full Screen</button>
+          </div>
+        </div>
+        <div id="m16Frame" class="mushaf-page mushaf-16-frame">
+          <div id="m16Status" class="loading-state">Loading 16-Line Taj Company Mushaf...</div>
+          <canvas id="mushaf16Canvas" class="m16-canvas"></canvas>
+        </div>
+      </section>
+
+      <nav class="surah-pager" aria-label="Surah navigation">
+        <button id="prevSurahBtn" class="btn-ghost">Previous Surah</button>
+        <span id="pagerLabel" class="pager-label">Surah 1 of 114</span>
+        <button id="nextSurahBtn" class="btn-ghost">Next Surah</button>
+      </nav>
+
+      <footer class="about-footer" aria-label="About and Developer Contact">
+        <div class="about-grid">
+          <div class="about-col">
+            <div class="about-title">Quran 16 — Digital Mushaf</div>
+            <p class="about-desc">16-Line Taj Company Mushaf, 6,236 verses, Tajweed color rules, and Shia Urdu translations (Allama Syed Zeeshan Haider Jawadi &amp; Allama Muhammad Hussain Najafi).</p>
+          </div>
+          <div class="about-col">
+            <div class="about-title">About &amp; Contact</div>
+            <div class="about-links">
+              <div class="about-item">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                <span><strong>Qaisar Abbas</strong></span>
+              </div>
+              <a class="about-item" href="https://wa.me/923356620276" target="_blank" rel="noopener noreferrer">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+                <span>WhatsApp: +92 335 6620276</span>
+              </a>
+              <a class="about-item" href="https://qaisar-resume.netlify.app/" target="_blank" rel="noopener noreferrer">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                <span>Profile: qaisar-resume.netlify.app</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <!-- Mobile Bottom Bar -->
+  <nav class="mobile-nav" aria-label="Mobile navigation">
+    <button class="mnav-btn" data-action="index">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+      <span>Index</span>
+    </button>
+    <button class="mnav-btn" data-action="search">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
+      <span>Search</span>
+    </button>
+    <button class="mnav-btn" data-action="pdf">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 8h10M7 12h10M7 16h6"/></svg>
+      <span>16-Line</span>
+    </button>
+    <button class="mnav-btn" data-action="bookmarks">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+      <span>Marks</span>
+    </button>
+    <button class="mnav-btn" data-action="settings">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+      <span>Fonts</span>
+    </button>
+  </nav>
+
+  <!-- Search Modal -->
+  <div id="searchModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="searchTitle">
+    <div class="modal-card modal-lg">
+      <div class="modal-head">
+        <h2 id="searchTitle">Search 6,236 Verses</h2>
+        <button class="icon-btn close-modal" aria-label="Close">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="search-chips" role="group" aria-label="Search scope">
+          <button class="chip-btn active" data-scope="all">All</button>
+          <button class="chip-btn" data-scope="translations">Urdu + English</button>
+          <button class="chip-btn" data-scope="urdu">Urdu (Shia)</button>
+          <button class="chip-btn" data-scope="english">English</button>
+          <button class="chip-btn" data-scope="arabic">Arabic</button>
+        </div>
+        <input id="verseSearchInput" class="search-input" type="search" placeholder="Search Arabic, Urdu (رحمت, ایمان), English, or 2:255" autocomplete="off">
+        <div id="searchStatus" class="search-status">Type at least 2 characters to search offline</div>
+        <div id="searchResults" class="search-results"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bookmarks Modal -->
+  <div id="bookmarksModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="bookmarksTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 id="bookmarksTitle">Saved Bookmarks</h2>
+        <button class="icon-btn close-modal" aria-label="Close">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="bm-add-row">
+          <button id="addCurrentBmBtn" class="btn-primary btn-sm">+ Bookmark Current Surah</button>
+        </div>
+        <div id="bookmarksList" class="bookmarks-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Settings / Fonts Modal -->
+  <div id="settingsModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 id="settingsTitle">Script, Fonts & Display</h2>
+        <button class="icon-btn close-modal" aria-label="Close">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="modal-body settings-grid">
+        <div class="setting-block">
+          <label for="fontSelect">Arabic & IndoPak Font</label>
+          <select id="fontSelect">
+            <option value="Noorehira">Taj 16-Line Style (Noorehira)</option>
+            <option value="Noorehidayat">Taj Classic Style (Noorehidayat)</option>
+            <option value="IndoPakNastaliq">IndoPak Nastaliq (Hafs Nastaleeq)</option>
+            <option value="PDMSSaleem">PDMS Saleem Quran</option>
+            <option value="AlQalamMajeed">Al Qalam Quran Majeed</option>
+            <option value="Muhammadi">Muhammadi Quranic</option>
+            <option value="Noorehuda">Noorehuda (IndoPak)</option>
+            <option value="AmiriQuran">Amiri Quran</option>
+            <option value="Scheherazade">Scheherazade New</option>
+            <option value="UthmanicHafs">Uthmanic Hafs (Madani)</option>
+            <option value="NotoNastaliq">Noto Nastaliq</option>
+          </select>
+          <div id="fontPreview" class="font-preview" dir="rtl" lang="ar">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div>
+        </div>
+
+        <div class="setting-block">
+          <label>Reading Theme</label>
+          <div class="theme-pills" role="group" aria-label="Theme">
+            <button class="pill-btn" data-theme="sky">Sky Blue</button>
+            <button class="pill-btn" data-theme="ivory">Ivory</button>
+            <button class="pill-btn" data-theme="sage">Sage</button>
+            <button class="pill-btn" data-theme="sepia">Sepia</button>
+            <button class="pill-btn" data-theme="night">Night</button>
+          </div>
+        </div>
+
+        <div class="setting-block">
+          <label for="fontSizeRange">Arabic Size: <span id="fontSizeVal">32px</span></label>
+          <input id="fontSizeRange" type="range" min="20" max="54" value="32">
+        </div>
+
+        <div class="setting-block">
+          <label for="urduSizeRange">Urdu Size: <span id="urduSizeVal">18px</span></label>
+          <input id="urduSizeRange" type="range" min="14" max="34" value="18">
+        </div>
+
+        <div class="setting-block">
+          <label for="enSizeRange">English Size: <span id="enSizeVal">15px</span></label>
+          <input id="enSizeRange" type="range" min="12" max="26" value="15">
+        </div>
+
+        <div class="setting-block">
+          <label>Text Colors (Default: Black)</label>
+          <div class="color-row">
+            <label class="color-chip"><span>Arabic</span><input id="arColorInput" type="color" value="#000000"></label>
+            <label class="color-chip"><span>Urdu</span><input id="urColorInput" type="color" value="#000000"></label>
+            <label class="color-chip"><span>English</span><input id="enColorInput" type="color" value="#000000"></label>
+            <button id="resetColorsBtn" type="button" class="btn-ghost btn-sm">Reset</button>
+          </div>
+        </div>
+
+        <div class="setting-block">
+          <label for="lineHeightRange">Line Spacing: <span id="lineHeightVal">2.1</span></label>
+          <input id="lineHeightRange" type="range" min="1.5" max="3.0" step="0.1" value="2.1">
+        </div>
+
+        <div class="setting-block">
+          <label for="translationSelect">Translation (Shia Urdu Scholars &amp; English)</label>
+          <select id="translationSelect">
+            <option value="ur_jawadi">Urdu — Allama Syed Zeeshan Haider Jawadi</option>
+            <option value="ur_najafi">Urdu — Allama Muhammad Hussain Najafi</option>
+            <option value="both_jawadi">Urdu (Jawadi) + English</option>
+            <option value="both_najafi">Urdu (Najafi) + English</option>
+            <option value="en">English Only</option>
+            <option value="off">Off (Arabic Only)</option>
+          </select>
+        </div>
+
+        <div class="setting-row">
+          <label for="justifyToggle">Justify Mushaf Text</label>
+          <input id="justifyToggle" type="checkbox" checked>
+        </div>
+
+        <div class="setting-row">
+          <label for="tajweedToggle">Tajweed Color Rules</label>
+          <input id="tajweedToggle" type="checkbox">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="ayahSheet" class="ayah-sheet hidden" role="dialog" aria-label="Verse translation and actions">
+    <div class="ayah-sheet-head">
+      <span id="sheetRef" class="ayah-badge">1:1</span>
+      <div class="ayah-actions">
+        <button id="sheetPlayBtn" class="btn-ghost btn-sm">Play</button>
+        <button id="sheetCopyBtn" class="btn-ghost btn-sm">Copy</button>
+        <button id="sheetBmBtn" class="btn-primary btn-sm">Bookmark</button>
+        <button id="sheetCloseBtn" class="icon-btn" aria-label="Close verse details">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+    </div>
+    <div id="sheetBody" class="ayah-sheet-body"></div>
+  </div>
+
+  <button id="exitFullscreenBtn" class="exit-fs-btn hidden" aria-label="Exit Full Screen">Exit Full Screen</button>
+
+  <div id="audioBar" class="audio-bar hidden" role="region" aria-label="Audio player">
+    <span id="audioLabel" class="audio-label">Playing 1:1</span>
+    <div class="audio-controls">
+      <button id="audioPrevBtn" class="btn-ghost btn-sm">Prev</button>
+      <button id="audioToggleBtn" class="btn-primary btn-sm">Pause</button>
+      <button id="audioNextBtn" class="btn-ghost btn-sm">Next</button>
+      <button id="audioStopBtn" class="btn-ghost btn-sm">Stop</button>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+  <audio id="ayahAudio" preload="none"></audio>
+
+  <script src="app.js?v=20"></script>
+</body>
+</html>
