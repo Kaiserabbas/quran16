@@ -511,6 +511,33 @@
     } else {
       window.scrollTo({ top: 0 });
     }
+    observeReadingPosition(surahNum);
+  }
+
+  let ayahObserver = null;
+  let savePosTimer = null;
+  function observeReadingPosition(surahNum) {
+    if (ayahObserver) ayahObserver.disconnect();
+    if (!('IntersectionObserver' in window) || state.view === 'mushaf16') return;
+    const targets = $('readerContent').querySelectorAll('[data-ayah]');
+    if (!targets.length) return;
+    // Delay observer attachment briefly so initial scrollIntoView does not overwrite saved position
+    setTimeout(() => {
+      if (state.currentSurah !== surahNum) return;
+      ayahObserver = new IntersectionObserver((entries) => {
+        const visible = entries.find((e) => e.isIntersecting);
+        if (!visible) return;
+        const ayah = Number(visible.target.dataset.ayah);
+        if (!ayah) return;
+        clearTimeout(savePosTimer);
+        savePosTimer = setTimeout(() => {
+          state.lastRead = { surah: surahNum, ayah };
+          state.highlightAyah = ayah;
+          savePrefs();
+        }, 350);
+      }, { rootMargin: '-15% 0px -70% 0px', threshold: 0 });
+      targets.forEach((el) => ayahObserver.observe(el));
+    }, 500);
   }
 
   function setView(view) {
