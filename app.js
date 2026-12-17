@@ -431,8 +431,9 @@
             <stop offset="100%" stop-color="var(--surface-alt)" stop-opacity="0.6"/>
           </linearGradient>
         </defs>
-        <path d="M2,38 L10,33 L10,27 C14,26 18,22 20,17 C25,18 30,15 34,10 C40,12 46,10 52,5 C62,8 74,4 88,4 L110,4 L110,72 L88,72 C74,72 62,68 52,71 C46,66 40,64 34,66 C30,61 25,58 20,59 C18,54 14,50 10,49 L10,43 Z" fill="url(#finialGrad)" stroke="var(--gold)" stroke-width="1.6" stroke-linejoin="round"/>
-        <path d="M16,38 C22,33 27,26 32,20 C38,22 44,17 50,12 C60,15 72,11 86,11 L110,11 L110,65 L86,65 C72,65 60,61 50,64 C44,59 38,54 32,56 C27,50 22,43 16,38 Z" fill="var(--surface)" fill-opacity="0.55" stroke="var(--border)" stroke-width="1"/>
+        <path d="M2,38 L10,33 L10,27 C14,26 18,22 20,17 C25,18 30,15 34,10 C40,12 46,10 52,5 C62,8 74,4 88,4 L110,4 L110,72 L88,72 C74,72 62,68 52,71 C46,66 40,64 34,66 C30,61 25,58 20,59 C18,54 14,50 10,49 L10,43 Z" fill="url(#finialGrad)" stroke="none"/>
+        <path d="M110,4 L88,4 C74,4 62,8 52,5 C46,10 40,12 34,10 C30,15 25,18 20,17 C18,22 14,26 10,27 L10,33 L2,38 L10,43 L10,49 C14,50 18,54 20,59 C25,58 30,61 34,66 C40,64 46,66 52,71 C62,68 74,72 88,72 L110,72" fill="none" stroke="var(--gold)" stroke-width="1.6" stroke-linejoin="round"/>
+        <path d="M110,11 L86,11 C72,11 60,15 50,12 C44,17 38,22 32,20 C27,26 22,33 16,38 C22,43 27,50 32,56 C38,54 44,59 50,64 C60,61 72,65 86,65 L110,65" fill="var(--surface)" fill-opacity="0.55" stroke="var(--border)" stroke-width="1"/>
         <path d="M36,38 C44,28 54,23 68,23 C58,28 54,33 54,38 C54,43 58,48 68,53 C54,53 44,48 36,38 Z" fill="var(--gold)" fill-opacity="0.22" stroke="var(--gold)" stroke-width="1"/>
         <path d="M68,20 C76,26 84,30 96,30 C86,33 82,36 82,38 C82,40 86,43 96,46 C84,46 76,50 68,56" fill="none" stroke="var(--gold)" stroke-width="1.1" opacity="0.75"/>
         <circle cx="24" cy="38" r="2.8" fill="var(--gold)"/>
