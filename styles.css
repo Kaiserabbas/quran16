@@ -1075,7 +1075,6 @@ body.fullscreen-mode .topbar,
 body.fullscreen-mode .sidebar,
 body.fullscreen-mode .mobile-nav,
 body.fullscreen-mode .mobile-mode-bar,
-body.fullscreen-mode .surah-pager,
 body.fullscreen-mode .about-footer,
 body.fullscreen-mode .resume-banner {
   display: none !important;
