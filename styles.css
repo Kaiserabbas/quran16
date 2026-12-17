@@ -402,8 +402,9 @@ select {
 }
 
 .surah-cartouche {
-  max-width: 560px;
-  height: 70px;
+  width: fit-content;
+  max-width: 100%;
+  height: 66px;
   margin: 0 auto 8px;
   display: flex;
   align-items: stretch;
@@ -424,9 +425,9 @@ select {
 }
 
 .cartouche-center {
-  flex: 1;
-  min-width: 110px;
-  margin: 3.7px -1px;
+  flex: 0 1 auto;
+  min-width: 0;
+  margin: 3.5px -1px;
   background: radial-gradient(ellipse at center, var(--surface) 45%, var(--surface-alt) 100%);
   border-top: 1.6px solid var(--gold);
   border-bottom: 1.6px solid var(--gold);
@@ -434,7 +435,7 @@ select {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 0 8px;
+  padding: 0 14px;
 }
 
 .surah-banner-ar {
@@ -445,8 +446,8 @@ select {
 }
 
 @media (max-width: 480px) {
-  .surah-cartouche { height: 56px; }
-  .cartouche-center { margin: 3px -1px; min-width: 90px; }
+  .surah-cartouche { height: 54px; }
+  .cartouche-center { margin: 2.9px -1px; padding: 0 10px; }
   .surah-banner-ar { font-size: 26px; }
 }
 
