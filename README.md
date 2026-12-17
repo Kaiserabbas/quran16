@@ -2,6 +2,8 @@
 
 A fast, offline-first, mobile-friendly Quran web application featuring the **16-Line Taj Company Mushaf** alongside **6,236 searchable Arabic verses**, **Shia Urdu translations**, **English translation**, **Tajweed color rules**, **11 bundled Quranic fonts**, and **local bookmarks**.
 
+Repository: https://github.com/Kaiserabbas/quran16
+
 ## Features
 
 - **Three Reading Modes**
@@ -41,6 +43,28 @@ python -m http.server 8765
 ```
 
 Then open `http://localhost:8765` in your browser.
+
+You can also serve it with another static server, for example:
+
+```bash
+npx serve .
+```
+
+## Project Structure
+
+- `index.html` - Main application interface
+- `app.js` - Application state, navigation, search, audio, and rendering
+- `styles.css` - Themes, typography, layout, and responsive styles
+- `manifest.json` - Progressive web app metadata
+- `data/` - Surah, Juz, Ruku, verse, translation, and Tajweed data
+- `fonts/` - Bundled Quranic fonts
+- `lib/` - Bundled PDF.js module and worker
+
+## Notes
+
+- All Quran text, translations, fonts, and PDF assets are served locally.
+- Ayah audio uses `everyayah.com` and therefore requires an internet connection.
+- Bookmarks and reading preferences are stored in browser `localStorage`.
 
 ## Author
 
